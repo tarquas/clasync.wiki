@@ -26,16 +26,6 @@ class MqHub extends Mq {
 
       this.workerIds.push(workerId);
     }
-
-    console.log('Workers have been set up');
-  }
-
-  async final() {
-    for (const workerId of this.workerIds) {
-      this.unhandle(workerId);
-    }
-
-    console.log('Workers have been cleaned up');
   }
 }
 
