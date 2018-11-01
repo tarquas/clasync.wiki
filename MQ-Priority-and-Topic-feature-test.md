@@ -50,18 +50,18 @@ class App extends Clasync {
     for (let i = 0; i < 10; i++) {
       // topic 'hello', items 5..9 have higher priority
       const priority = i >= 5 ? -1 : 0;
-      this.$mq.push('q', {hello: i}, {priority, topic: 'hello'});
+      this.$mq.push('q', {hello: i}, {priority, topic: 'hello', important: true});
     }
 
     for (let i = 0; i < 10; i++) {
       // topic 'bye', items 5..9 have higher priority
       const priority = i >= 5 ? -1 : 0;
-      this.$mq.push('q', {bye: i}, {priority, topic: 'bye'});
+      this.$mq.push('q', {bye: i}, {priority, topic: 'bye', important: true});
     }
 
     for (let i = 0; i < 10; i++) {
       // no topic, all items have the highest priority
-      this.$mq.push('q', {top: i}, {priority: -2});
+      this.$mq.push('q', {top: i}, {priority: -2, important: true});
     }
 
     console.log('All data have been pushed');
